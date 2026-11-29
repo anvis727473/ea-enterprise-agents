@@ -1,0 +1,21 @@
+{
+  "id": "card-doctor-lib",
+  "goal_id": "ea-melhoria-20261129",
+  "title": "Modulo health reutilizavel",
+  "kind": "task",
+  "state": "ready",
+  "owner": "ea-builder",
+  "branch": "file-scope/lib-doctor",
+  "acceptance": [
+    "lib/doctor.js exporta health(goal, opts) que executa checagens em paralelo e devolve {ok, checks}",
+    "nenhum outro arquivo e modificado"
+  ],
+  "boundaries": [
+    "nao editar acceptance.json, board.json, ea.js ou arquivos dos outros cards",
+    "nao remover nem enfraquecer testes"
+  ],
+  "dependencies": [],
+  "merge_gate": "npm test verde + Santa A PASS + Santa B PASS + gate humano",
+  "handoff": "goals/ea-melhoria-20261129/cards/card-doctor-lib/handoff.md",
+  "heartbeat": 1796000000000
+}

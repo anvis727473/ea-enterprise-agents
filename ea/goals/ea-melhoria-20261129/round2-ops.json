@@ -1,0 +1,6 @@
+[
+  { "op": "move", "card": "card-doctor-cli", "to": "running", "expected": 6 },
+  { "op": "move", "card": "card-doctor-lib", "to": "running", "expected": 6 },
+  { "op": "move", "card": "card-doctor-schema", "to": "running", "expected": 6 },
+  { "op": "move", "card": "card-doctor-tests", "to": "running", "expected": 6 }
+]

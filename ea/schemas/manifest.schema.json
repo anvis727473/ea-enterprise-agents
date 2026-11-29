@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EA Manifest",
+  "type": "object",
+  "required": ["goal_id", "created_at", "roster", "limits", "decisions"],
+  "properties": {
+    "goal_id": { "type": "string", "minLength": 1 },
+    "created_at": { "type": "integer", "minimum": 0 },
+    "roster": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "type": "object",
+        "required": ["id", "mode", "mandatory", "reason"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "mode": { "type": "string", "enum": ["primary", "subagent"] },
+          "mandatory": { "type": "boolean" },
+          "reason": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "required": ["max_agents", "max_parallel_cards", "max_fix_rounds"],
+      "properties": {
+        "max_agents": { "type": "integer", "minimum": 5, "maximum": 15 },
+        "max_parallel_cards": { "type": "integer", "minimum": 1, "maximum": 3 },
+        "max_fix_rounds": { "type": "integer", "minimum": 1, "maximum": 3 }
+      }
+    },
+    "execution": {
+      "type": "object",
+      "properties": {
+        "profile": { "type": "string", "enum": ["fanout", "pipeline", "adaptive"] },
+        "max_parallel_subagents": { "type": "integer", "minimum": 1, "maximum": 15 },
+        "wave_size": { "type": "integer", "minimum": 1, "maximum": 15 },
+        "parallel_cards": { "type": "integer", "minimum": 1, "maximum": 15 },
+        "parallel_checks": { "type": "integer", "minimum": 1, "maximum": 15 },
+        "parallel_santa": { "type": "boolean" },
+        "bus_batch": { "type": "boolean" },
+        "check_cache": { "type": "boolean" }
+      }
+    },
+    "decisions": { "type": "object" }
+  }
+}

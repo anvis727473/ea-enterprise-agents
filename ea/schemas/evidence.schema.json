@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EA Evidence",
+  "type": "object",
+  "required": ["id", "goal_id", "kind", "source", "sha256", "created_at", "summary"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "goal_id": { "type": "string", "minLength": 1 },
+    "kind": { "type": "string", "enum": ["deterministic", "review", "artifact", "decision", "security", "human"] },
+    "source": { "type": "string", "minLength": 1 },
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "created_at": { "type": "integer", "minimum": 0 },
+    "summary": { "type": "string", "minLength": 1 }
+  }
+}

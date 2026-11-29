@@ -1,0 +1,140 @@
+{
+  "id": "card-report-lib",
+  "goal_id": "ea-melhoria-20261129",
+  "title": "Gerador deterministico de relatorio",
+  "kind": "task",
+  "state": "merged",
+  "owner": "ea-builder",
+  "branch": "file-scope/lib-report",
+  "acceptance": [
+    "lib/report.js exporta renderGoalReport({goal, cards, chain, gates}) gerando markdown identico para a mesma entrada",
+    "nenhum outro arquivo e modificado"
+  ],
+  "boundaries": [
+    "nao editar acceptance.json, board.json, ea.js ou arquivos dos outros cards",
+    "nao remover nem enfraquecer testes"
+  ],
+  "dependencies": [],
+  "merge_gate": "npm test verde + Santa A PASS + Santa B PASS + gate humano",
+  "handoff": "goals/ea-melhoria-20261129/cards/card-report-lib/handoff.md",
+  "heartbeat": 1795979380874,
+  "revision": 9,
+  "evidence_ids": [],
+  "verification": {
+    "deterministic": {
+      "ok": true,
+      "commands": [
+        "npm test"
+      ],
+      "artifact": "9049febe93402681742e7ba4cf4df1a01db8cef16c789c1472b12cc8c3ead036",
+      "evidence_id": "ev_wave_card-report-lib"
+    },
+    "santa_a": {
+      "reviewer_id": "ea-reviewer-a",
+      "verdict": "PASS",
+      "checks": [
+        {
+          "criterion": "R01",
+          "result": "PASS",
+          "detail": "renderGoalReport exportado em lib/report.js:58/108, determinismo por serializacao canonica (Object.keys().sort), sem Date/Math.random/IO; defaults seguros em :59-62; secoes titulo/cadeia/tabela/gates/residuos presentes."
+        },
+        {
+          "criterion": "R02",
+          "result": "PASS",
+          "detail": "Acceptance identico em card-input e card; acceptance.json sha256 de1d256b...4045 confere com evento goal_init; unico arquivo novo do card e lib/report.js."
+        },
+        {
+          "criterion": "R03",
+          "result": "PASS",
+          "detail": "CommonJS valido, compativel com Node>=20, requires resolvem, sem erro evidente."
+        },
+        {
+          "criterion": "R04",
+          "result": "PASS",
+          "detail": "cell() normaliza quebras e escapa '|'; gates serializados canonically; sem segredos."
+        },
+        {
+          "criterion": "R05",
+          "result": "PASS",
+          "detail": "Arquivos e APIs citados existem; hash 9049febe... coincide com card.json:29."
+        },
+        {
+          "criterion": "R06",
+          "result": "PASS",
+          "detail": "Spec, card, handoff e codigo concordam; verification coerente com verify_wave ok=true."
+        },
+        {
+          "criterion": "R07",
+          "result": "PASS",
+          "detail": "Handoff:19-24 comando reproduzivel; testes em tests/doctor.test.js:50-66."
+        },
+        {
+          "criterion": "R08",
+          "result": "PASS",
+          "detail": "Entrega restrita a lib/report.js; nenhum gate/cache/validacao alterado."
+        }
+      ],
+      "critical_issues": [],
+      "suggestions": [
+        "Alinhar handoff.md:13-17 com a ordem real de saida (Gates antes de Residuos).",
+        "Revisao por leitura de codigo: determinismo confirmado estaticamente e por teste registrado, nao por execucao direta nesta sessao."
+      ],
+      "artifact_sha256": "9049febe93402681742e7ba4cf4df1a01db8cef16c789c1472b12cc8c3ead036",
+      "created_at": 0
+    },
+    "santa_b": {
+      "reviewer_id": "ea-reviewer-b",
+      "verdict": "PASS",
+      "checks": [
+        {
+          "criterion": "R01",
+          "result": "PASS",
+          "detail": "renderGoalReport exportado em lib/report.js:108; markdown sem relogio/IO com chaves ordenadas (:15,50); defaults seguros; secoes titulo/cadeia/tabela/gates/residuos; testes em tests/doctor.test.js:50-66."
+        },
+        {
+          "criterion": "R02",
+          "result": "PASS",
+          "detail": "Acceptance identico; sha256 de1d256b...4045 congelado; nenhum arquivo alheio tocado."
+        },
+        {
+          "criterion": "R03",
+          "result": "PASS",
+          "detail": "CommonJS valido, Node>=20, require resolvido, npm test code 0."
+        },
+        {
+          "criterion": "R04",
+          "result": "PASS",
+          "detail": "Sem segredos/eval/spawn/IO; cell() escapa '|' e quebras de linha (:25-27)."
+        },
+        {
+          "criterion": "R05",
+          "result": "PASS",
+          "detail": "APIs nativas existem; hash 9049febe...ad036 corroborado."
+        },
+        {
+          "criterion": "R06",
+          "result": "PASS",
+          "detail": "Spec/card/handoff/codigo concordam; heartbeat final explicado por moveCardRaw em ea.js."
+        },
+        {
+          "criterion": "R07",
+          "result": "PASS",
+          "detail": "Handoff:19-24 comando reproduzivel; testes executaveis."
+        },
+        {
+          "criterion": "R08",
+          "result": "PASS",
+          "detail": "Entrega restrita a lib/report.js; nenhum gate/cache alterado."
+        }
+      ],
+      "critical_issues": [],
+      "suggestions": [
+        "Handoff compara funcao com ela mesma; usar deep-copy para cobrir ordem de chaves.",
+        "stable() com JSON.stringify lanca em BigInt/ciclo — documentar limite."
+      ],
+      "artifact_sha256": "9049febe93402681742e7ba4cf4df1a01db8cef16c789c1472b12cc8c3ead036",
+      "created_at": 0
+    },
+    "human": null
+  }
+}

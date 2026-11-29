@@ -1,0 +1,4 @@
+[
+  {"op":"patch","card":"card-doctor-cli","expected":17,"set":{"heartbeat":1795977360139,"blocked_by":null,"reason":null}},
+  {"op":"move","card":"card-doctor-cli","to":"review","expected":18}
+]

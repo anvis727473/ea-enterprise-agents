@@ -1,0 +1,14 @@
+[
+  {
+    "op": "patch",
+    "card": "card-report-lib",
+    "expected": 2,
+    "set": { "heartbeat": 1796000000000 }
+  },
+  {
+    "op": "move",
+    "card": "card-report-lib",
+    "to": "review",
+    "expected": 3
+  }
+]

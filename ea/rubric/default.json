@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "language": "pt-BR",
+  "application": "Todo card em review. Critérios binários: PASS ou FAIL, sem meio-termo.",
+  "criteria": [
+    {
+      "id": "R01",
+      "criterion": "Correspondência com a especificação",
+      "pass_condition": "Todo requisito do acceptance do card está atendido e referenciado por evidência.",
+      "fail_signal": "Requisito ausente, ignorado ou sem evidência."
+    },
+    {
+      "id": "R02",
+      "criterion": "Fronteiras respeitadas",
+      "pass_condition": "Nenhum item de boundaries foi violado; hash do acceptance é idêntico ao de ready.",
+      "fail_signal": "Boundaries alterados, acceptance reescrito ou diff guard acusando alteração."
+    },
+    {
+      "id": "R03",
+      "criterion": "Correção técnica",
+      "pass_condition": "Lógica compatível com a stack do projeto; nenhum erro evidente de compilação, tipo ou tempo de execução.",
+      "fail_signal": "Código que não compila, tipo incorreto, caminho inexistente, comando inexequível."
+    },
+    {
+      "id": "R04",
+      "criterion": "Segurança",
+      "pass_condition": "Sem segredos no diff, input validado e nenhum finding crítico/alto aberto.",
+      "fail_signal": "Credencial exposta, interpolação insegura, finding crítico ou alto não justificado."
+    },
+    {
+      "id": "R05",
+      "criterion": "Ausência de alucinação",
+      "pass_condition": "Toda API, arquivo, comando e dado citado existe ou foi verificado na fonte.",
+      "fail_signal": "API inventada, arquivo inexistente, comando que não existe, número sem fonte."
+    },
+    {
+      "id": "R06",
+      "criterion": "Consistência interna",
+      "pass_condition": "Spec, card, handoff, relatório e diff não se contradizem.",
+      "fail_signal": "Uma seção afirma X e outra afirma não-X."
+    },
+    {
+      "id": "R07",
+      "criterion": "Verificabilidade",
+      "pass_condition": "O handoff permite a outro agente reproduzir a verificação com comandos explícitos.",
+      "fail_signal": "Apenas descrição em prosa, sem comando ou evidência reproduzível."
+    },
+    {
+      "id": "R08",
+      "criterion": "Escopo do goal",
+      "pass_condition": "O artifact entrega o que o goal pede, sem trabalho não solicitado que mude o resultado.",
+      "fail_signal": "Refatoração fora do escopo, mudança de comportamento não pedida."
+    }
+  ]
+}

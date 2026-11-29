@@ -1,0 +1,7 @@
+[
+  { "op": "event", "type": "decision", "payload": { "decision": "4a rodada excepcional autorizada pelo usuario", "scope": "somente handoffs de card-doctor-cli e card-doctor-schema", "reason": "FAILs documentais; codigo e juiz verdes", "root_cause_fix": "artifact passa a hashear somente codigo, nao handoff" } },
+  { "op": "move", "card": "card-doctor-cli", "to": "ready", "expected": 15 },
+  { "op": "move", "card": "card-doctor-cli", "to": "running", "expected": 16 },
+  { "op": "move", "card": "card-doctor-schema", "to": "ready", "expected": 15 },
+  { "op": "move", "card": "card-doctor-schema", "to": "running", "expected": 16 }
+]

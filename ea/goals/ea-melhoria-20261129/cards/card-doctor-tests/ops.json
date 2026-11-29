@@ -1,0 +1,4 @@
+[
+  { "op": "patch", "card": "card-doctor-tests", "expected": 7, "set": { "heartbeat": 1795974996535 } },
+  { "op": "move", "card": "card-doctor-tests", "to": "review", "expected": 8 }
+]

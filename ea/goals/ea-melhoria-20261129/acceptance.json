@@ -1,0 +1,18 @@
+{
+  "criteria": [
+    "npm test termina com exit code 0 com todos os testes passando",
+    "agent validate --all retorna ok:true com zero erros nos agentes do roster",
+    "manifest validate retorna ok:true para este manifest",
+    "gate check bloqueia merged sem juiz determinístico, Santa A, Santa B e gate humano",
+    "CAS concorrente produz exatamente uma escrita vencedora",
+    "snapshot detecta cadeia de hashes adulterada"
+  ],
+  "boundaries": [
+    "nao enfraquecer gates, cache por hash ou validacao de agentes para ganhar velocidade",
+    "nao alterar acceptance.json apos init sem aprovacao humana",
+    "nao remover nem enfraquecer testes existentes",
+    "nao editar board.json, card.json ou acceptance.json a mao"
+  ],
+  "revision": 1,
+  "sha256": "de1d256bc86f1270737c0b7841c6523a179eeb6091d482fc3579638dadf74045"
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EA Acceptance",
+  "type": "object",
+  "required": ["criteria", "boundaries", "revision", "sha256"],
+  "properties": {
+    "criteria": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1 },
+    "boundaries": { "type": "array", "items": { "type": "string" } },
+    "revision": { "type": "integer", "minimum": 1 },
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+  },
+  "additionalProperties": false
+}

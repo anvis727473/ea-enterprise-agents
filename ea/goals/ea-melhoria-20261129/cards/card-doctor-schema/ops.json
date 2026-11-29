@@ -1,0 +1,4 @@
+[
+  { "op": "patch", "card": "card-doctor-schema", "expected": 17, "set": { "heartbeat": 1795977593259, "blocked_by": null, "reason": null } },
+  { "op": "move", "card": "card-doctor-schema", "to": "review", "expected": 18 }
+]

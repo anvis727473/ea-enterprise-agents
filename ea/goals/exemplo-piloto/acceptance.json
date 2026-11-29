@@ -1,0 +1,15 @@
+{
+  "criteria": [
+    "npm test termina com exit code 0 e 14 testes passando",
+    "CAS concorrente produz exatamente uma escrita vencedora",
+    "snapshot detecta cadeia de hashes adulterada",
+    "card move --to merged e bloqueado sem juiz, Santa A, Santa B e gate humano"
+  ],
+  "boundaries": [
+    "nao editar board.json, card.json ou acceptance.json a mao",
+    "nao remover nem enfraquecer testes",
+    "nao flipar o gate humano automaticamente"
+  ],
+  "revision": 1,
+  "sha256": "a33b9c009c47d697646a67006df7b1ae315da40d83467cdf3d1a2ea5d006793a"
+}

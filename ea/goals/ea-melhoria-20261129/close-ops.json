@@ -1,0 +1,15 @@
+[
+  {
+    "op": "event",
+    "type": "goal_closed",
+    "payload": {
+      "goal": "ea-melhoria-20261129",
+      "status": "concluido",
+      "cards_merged": 5,
+      "human_gate": "APPROVED by operador",
+      "tests": "25/25 pass, 0 fail, 0 skip",
+      "chain": "integra",
+      "aviso": "consumo de mensagens encerrado pelo orquestrador; sessoes externas nao terminadas"
+    }
+  }
+]

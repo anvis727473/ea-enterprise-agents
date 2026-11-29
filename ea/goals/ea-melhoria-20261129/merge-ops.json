@@ -1,0 +1,32 @@
+[
+  {
+    "op": "move",
+    "card": "card-doctor-cli",
+    "to": "merged",
+    "expected": 21
+  },
+  {
+    "op": "move",
+    "card": "card-doctor-lib",
+    "to": "merged",
+    "expected": 11
+  },
+  {
+    "op": "move",
+    "card": "card-doctor-tests",
+    "to": "merged",
+    "expected": 11
+  },
+  {
+    "op": "move",
+    "card": "card-report-lib",
+    "to": "merged",
+    "expected": 8
+  },
+  {
+    "op": "move",
+    "card": "card-doctor-schema",
+    "to": "merged",
+    "expected": 21
+  }
+]

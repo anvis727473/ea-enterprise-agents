@@ -1,0 +1,18 @@
+{
+  "reviewer_id": "ea-reviewer-a",
+  "verdict": "FAIL",
+  "checks": [
+    { "criterion": "R01", "result": "FAIL", "detail": "doctor.test.js:68-69 esta SKIP via doctorSkipReason() (:35-36); lib/doctor.js:70-77 ignora opts.commands (grep sem matches). Nenhuma assercao sobre health() executa; requisito 'cobrir health()' nao atendido." },
+    { "criterion": "R02", "result": "PASS", "detail": "Acceptance e boundaries identicos entre card-input e card; acceptance.json revision 1 e sha256 de1d256b...4045 intactos." },
+    { "criterion": "R03", "result": "PASS", "detail": "CommonJS valido, node:test em package.json:7, caminhos existentes, sem erro de compilacao." },
+    { "criterion": "R04", "result": "PASS", "detail": "Sem credenciais; comando injetado e process.execPath -e process.exit(0), sem interpolacao insegura." },
+    { "criterion": "R05", "result": "PASS", "detail": "Comandos do handoff reproduziveis; contagens 25/24/1 conferem com o juiz." },
+    { "criterion": "R06", "result": "PASS", "detail": "Handoff, card e codigo concordam que opts.commands nao existe; determinismo ok=true coerente com 24 pass/1 skip." },
+    { "criterion": "R07", "result": "PASS", "detail": "Handoff:17-23 fornece comandos explicitos; verification.deterministic com artifact 05cfa839... presencia." },
+    { "criterion": "R08", "result": "PASS", "detail": "Escopo restrito a tests/doctor.test.js; nenhum arquivo de outro card tocado." }
+  ],
+  "critical_issues": ["R01: teste de health() nao executa (SKIP) porque lib/doctor.js nao implementa opts.commands; primeira clausula do acceptance nao atendida."],
+  "suggestions": ["Integrar entrega do card-doctor-lib com injecao via opts.commands e reexecutar node --test tests/doctor.test.js ate o teste rodar sem skip.", "Registrar node --test tests/doctor.test.js em verification.deterministic.commands para distinguir 24 pass/1 skip de 25 pass."],
+  "artifact_sha256": "05cfa8395db844521123e447d41dcc64cbd34bdb6753f77f58d7d9884040f196",
+  "created_at": 1795975000000
+}

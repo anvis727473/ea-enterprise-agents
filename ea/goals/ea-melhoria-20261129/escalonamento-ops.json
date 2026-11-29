@@ -1,0 +1,6 @@
+[
+  { "op": "patch", "card": "card-doctor-cli", "expected": 13, "set": { "blocked_by": "humano", "reason": "Teto de 3 rodadas Santa atingido. Codigo e juiz verdes; FAIL apenas por citacoes desatualizadas no handoff (artifact ef870... vs canonico 4e57defc..., contagem 24/1 citada como 25/25/0). Proxima acao: humano decide waive documental ou autoriza correcao final." } },
+  { "op": "move", "card": "card-doctor-cli", "to": "blocked", "expected": 14 },
+  { "op": "patch", "card": "card-doctor-schema", "expected": 13, "set": { "blocked_by": "humano", "reason": "Teto de 3 rodadas Santa atingido. Codigo, schema e juiz verdes; FAIL apenas por citacoes desatualizadas no handoff (artifact 5bcc... vs canonico 216d41d1..., heartbeat/revisao antigos). Proxima acao: humano decide waive documental ou autoriza correcao final." } },
+  { "op": "move", "card": "card-doctor-schema", "to": "blocked", "expected": 14 }
+]

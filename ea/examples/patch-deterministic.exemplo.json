@@ -1,0 +1,13 @@
+{
+  "verification": {
+    "deterministic": {
+      "ok": true,
+      "commands": ["npm test"],
+      "result": "14 testes, 14 pass, 0 fail",
+      "evidence_id": "ev_smoke_npm_test"
+    },
+    "santa_a": null,
+    "santa_b": null,
+    "human": null
+  }
+}

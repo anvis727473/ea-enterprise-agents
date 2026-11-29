@@ -1,0 +1,611 @@
+[
+  {
+    "op": "patch",
+    "card": "card-doctor-cli",
+    "expected": 20,
+    "set": {
+      "verification": {
+        "deterministic": {
+          "ok": true,
+          "commands": [
+            "npm test"
+          ],
+          "artifact": "1b7c003df17ca8bb613993924297fb7b5d7eabf3584a6845b1c07f5b3d97dd57",
+          "evidence_id": "ev_wave_card-doctor-cli"
+        },
+        "santa_a": {
+          "reviewer_id": "ea-reviewer-a",
+          "verdict": "PASS",
+          "checks": [
+            {
+              "criterion": "R01",
+              "result": "PASS",
+              "detail": "doctor em ea.js:556-582 com 5 specs (:565-571), runPool (:572) e ok=checks.every(code===0) (:574-580); evidencia em handoff:42-51."
+            },
+            {
+              "criterion": "R02",
+              "result": "PASS",
+              "detail": "acceptance_sha256 de1d256b...4045 = board.json:2062 = goal_init; boundaries identicos; gateCheck/cachePath/verify run intactos."
+            },
+            {
+              "criterion": "R03",
+              "result": "PASS",
+              "detail": "await runPool dentro de async main(); parseArgs/requireGoal existentes; node --check exit 0; juiz 25/25/0."
+            },
+            {
+              "criterion": "R04",
+              "result": "PASS",
+              "detail": "validacao /^[A-Za-z0-9._-]+$/ em :560 antes de interpolacao em :569-570; handoff documenta rejeicao de injecao."
+            },
+            {
+              "criterion": "R05",
+              "result": "PASS",
+              "detail": "Hash canonico 1b7c003d... em card.json:30=verify-plan.json:8=handoff:57=patch-artifact:6; make-verify-plan.js prova que e sobre ea.js; contagem antiga rotulada."
+            },
+            {
+              "criterion": "R06",
+              "result": "PASS",
+              "detail": "Spec/card/handoff/ea.js concordam nos 5 checks; card.json review/rev20 = handoff:63 = memory:70; blocked_by null; snapshot historico em :61 nao e estado final."
+            },
+            {
+              "criterion": "R07",
+              "result": "PASS",
+              "detail": "Handoff:28-36 comandos reproduziveis; evidencias em :38-51."
+            },
+            {
+              "criterion": "R08",
+              "result": "PASS",
+              "detail": "Unico bloco novo em ea.js; nenhum gate/cache/validacao/acceptance/board alterado; nenhum merge."
+            }
+          ],
+          "critical_issues": [],
+          "suggestions": [
+            "Trocar 'estado atual (running)' em handoff:61 por 'estado naquele ponto (running, rev 17)'."
+          ],
+          "artifact_sha256": "1b7c003df17ca8bb613993924297fb7b5d7eabf3584a6845b1c07f5b3d97dd57",
+          "created_at": 0
+        },
+        "santa_b": {
+          "reviewer_id": "ea-reviewer-b",
+          "verdict": "PASS",
+          "checks": [
+            {
+              "criterion": "R01",
+              "result": "PASS",
+              "detail": "doctor em ea.js:556-582 com 5 specs (:565-571), runPool (:572), ok global (:575); contrato conforme spec.md:11/card.json:10."
+            },
+            {
+              "criterion": "R02",
+              "result": "PASS",
+              "detail": "acceptance_sha256 de1d256b...4045 identico a board.json:2062; boundaries identicos; gates, cache e PATCHABLE intactos."
+            },
+            {
+              "criterion": "R03",
+              "result": "PASS",
+              "detail": "execOne/runPool em :189-210; goal validado em :560 e requireGoal em :561; comandos existem; node --check exit 0."
+            },
+            {
+              "criterion": "R04",
+              "result": "PASS",
+              "detail": "regex /^[A-Za-z0-9._-]+$/ em :560 antes da interpolacao em :569-570; handoff documenta rejeicao de injecao; sem segredos."
+            },
+            {
+              "criterion": "R05",
+              "result": "PASS",
+              "detail": "Hash canonico 1b7c003d... em card.json:30, verify-plan.json:8, patch-artifact.json:6 e handoff:57; 24/1 rotulado como execucao anterior; contagem atual 25/25/0/0."
+            },
+            {
+              "criterion": "R06",
+              "result": "PASS",
+              "detail": "card.json:6,22 (review/rev20, blocked_by null) = handoff:63 e memory seq70; revisoes antigas explicitadas como historicas."
+            },
+            {
+              "criterion": "R07",
+              "result": "PASS",
+              "detail": "Handoff:28-36 comandos reproduziveis e evidencias em :38-51."
+            },
+            {
+              "criterion": "R08",
+              "result": "PASS",
+              "detail": "Unico arquivo de codigo alterado ea.js; caso aditivo; nenhum merge em nenhuma rodada."
+            }
+          ],
+          "critical_issues": [],
+          "suggestions": [
+            "Explicitar em handoff:61 que 'estado atual (running)' e o estado pre-batch da rodada 4."
+          ],
+          "artifact_sha256": "1b7c003df17ca8bb613993924297fb7b5d7eabf3584a6845b1c07f5b3d97dd57",
+          "created_at": 0
+        },
+        "human": null
+      }
+    }
+  },
+  {
+    "op": "patch",
+    "card": "card-doctor-lib",
+    "expected": 10,
+    "set": {
+      "verification": {
+        "deterministic": {
+          "ok": true,
+          "commands": [
+            "npm test"
+          ],
+          "artifact": "71c5e6b095f153dac7b6229389e6319eff6f5ef8c21a5c96eae9fdf0818c8727",
+          "evidence_id": "ev_wave_card-doctor-lib"
+        },
+        "santa_a": {
+          "reviewer_id": "ea-reviewer-a",
+          "verdict": "PASS",
+          "checks": [
+            {
+              "criterion": "R01",
+              "result": "PASS",
+              "detail": "health exportado em lib/doctor.js:99-115 com {ok,checks}; evidencia em handoff.md:13-27 e card.json:23-31."
+            },
+            {
+              "criterion": "R02",
+              "result": "PASS",
+              "detail": "Acceptance/boundaries identicos; nenhum outro arquivo tocado."
+            },
+            {
+              "criterion": "R03",
+              "result": "PASS",
+              "detail": "normalizeCommand/buildBuffers :27-51, runPool :76-88, spawn :57; teste doctor.test.js:42-55 passa."
+            },
+            {
+              "criterion": "R04",
+              "result": "PASS",
+              "detail": "validateGoal em :17-23 chamado em health:102 e buildChecks:42 antes do spawn shell:true; goal entre aspas em :48-49; sem segredos."
+            },
+            {
+              "criterion": "R05",
+              "result": "PASS",
+              "detail": "APIs/arquivos existem; export em :117; DEFAULT_CWD em :11; catalogo em :43-50."
+            },
+            {
+              "criterion": "R06",
+              "result": "PASS",
+              "detail": "Handoff sem token 'exit' e sem falha velha; 24/1 anterior explicitamente corrigido para 25/25/0."
+            },
+            {
+              "criterion": "R07",
+              "result": "PASS",
+              "detail": "Handoff:40-48 comandos reproduziveis e evidencias em :52-56."
+            },
+            {
+              "criterion": "R08",
+              "result": "PASS",
+              "detail": "Escopo restrito a lib/doctor.js conforme spec.md:12; ops.json so heartbeat/move."
+            }
+          ],
+          "critical_issues": [],
+          "suggestions": [],
+          "artifact_sha256": "71c5e6b095f153dac7b6229389e6319eff6f5ef8c21a5c96eae9fdf0818c8727",
+          "created_at": 0
+        },
+        "santa_b": {
+          "reviewer_id": "ea-reviewer-b",
+          "verdict": "PASS",
+          "checks": [
+            {
+              "criterion": "R01",
+              "result": "PASS",
+              "detail": "health exportado (doctor.js:99,117), runPool com Promise.all e cursor (:76-88), ok=checks.every(code===0) (:107); teste de health executa sem skip (doctor.test.js:42-55); juiz 25/25/0 skip."
+            },
+            {
+              "criterion": "R02",
+              "result": "PASS",
+              "detail": "Acceptance/boundaries identicos; acceptance.json sha256 de1d256b...4045 = board.json:2062; nenhum arquivo alheio tocado."
+            },
+            {
+              "criterion": "R03",
+              "result": "PASS",
+              "detail": "CommonJS Node>=20, spawn shell:true com cwd, captura stdout/stderr, guarda settled, code -1 em erro, jobs clamp, DEFAULT_CWD correto."
+            },
+            {
+              "criterion": "R04",
+              "result": "PASS",
+              "detail": "GOAL_RE /^[A-Za-z0-9._-]+$/ (:13) e validateGoal (:17-23) em buildChecks e health; goal quotado nos comandos; metacaracteres rejeitados; sem segredos."
+            },
+            {
+              "criterion": "R05",
+              "result": "PASS",
+              "detail": "Citacoes do handoff conferidas na fonte: export, contrato opts.commands, normalizeCommand, spawn, schema name/code/tail, hash 71c5e6b0..."
+            },
+            {
+              "criterion": "R06",
+              "result": "PASS",
+              "detail": "Handoff coerente com codigo e contrato; contrato code consistente em todo o goal."
+            },
+            {
+              "criterion": "R07",
+              "result": "PASS",
+              "detail": "Handoff traz comandos explicitos e reproduciveis."
+            },
+            {
+              "criterion": "R08",
+              "result": "PASS",
+              "detail": "Escopo restrito a lib/doctor.js; nenhuma alteracao de gates/cache/testes."
+            }
+          ],
+          "critical_issues": [],
+          "suggestions": [
+            "Manter rastreabilidade do heartbeat pre-batch."
+          ],
+          "artifact_sha256": "71c5e6b095f153dac7b6229389e6319eff6f5ef8c21a5c96eae9fdf0818c8727",
+          "created_at": 0
+        },
+        "human": null
+      }
+    }
+  },
+  {
+    "op": "patch",
+    "card": "card-report-lib",
+    "expected": 7,
+    "set": {
+      "verification": {
+        "deterministic": {
+          "ok": true,
+          "commands": [
+            "npm test"
+          ],
+          "artifact": "9049febe93402681742e7ba4cf4df1a01db8cef16c789c1472b12cc8c3ead036",
+          "evidence_id": "ev_wave_card-report-lib"
+        },
+        "santa_a": {
+          "reviewer_id": "ea-reviewer-a",
+          "verdict": "PASS",
+          "checks": [
+            {
+              "criterion": "R01",
+              "result": "PASS",
+              "detail": "renderGoalReport exportado em lib/report.js:58/108, determinismo por serializacao canonica (Object.keys().sort), sem Date/Math.random/IO; defaults seguros em :59-62; secoes titulo/cadeia/tabela/gates/residuos presentes."
+            },
+            {
+              "criterion": "R02",
+              "result": "PASS",
+              "detail": "Acceptance identico em card-input e card; acceptance.json sha256 de1d256b...4045 confere com evento goal_init; unico arquivo novo do card e lib/report.js."
+            },
+            {
+              "criterion": "R03",
+              "result": "PASS",
+              "detail": "CommonJS valido, compativel com Node>=20, requires resolvem, sem erro evidente."
+            },
+            {
+              "criterion": "R04",
+              "result": "PASS",
+              "detail": "cell() normaliza quebras e escapa '|'; gates serializados canonically; sem segredos."
+            },
+            {
+              "criterion": "R05",
+              "result": "PASS",
+              "detail": "Arquivos e APIs citados existem; hash 9049febe... coincide com card.json:29."
+            },
+            {
+              "criterion": "R06",
+              "result": "PASS",
+              "detail": "Spec, card, handoff e codigo concordam; verification coerente com verify_wave ok=true."
+            },
+            {
+              "criterion": "R07",
+              "result": "PASS",
+              "detail": "Handoff:19-24 comando reproduzivel; testes em tests/doctor.test.js:50-66."
+            },
+            {
+              "criterion": "R08",
+              "result": "PASS",
+              "detail": "Entrega restrita a lib/report.js; nenhum gate/cache/validacao alterado."
+            }
+          ],
+          "critical_issues": [],
+          "suggestions": [
+            "Alinhar handoff.md:13-17 com a ordem real de saida (Gates antes de Residuos).",
+            "Revisao por leitura de codigo: determinismo confirmado estaticamente e por teste registrado, nao por execucao direta nesta sessao."
+          ],
+          "artifact_sha256": "9049febe93402681742e7ba4cf4df1a01db8cef16c789c1472b12cc8c3ead036",
+          "created_at": 0
+        },
+        "santa_b": {
+          "reviewer_id": "ea-reviewer-b",
+          "verdict": "PASS",
+          "checks": [
+            {
+              "criterion": "R01",
+              "result": "PASS",
+              "detail": "renderGoalReport exportado em lib/report.js:108; markdown sem relogio/IO com chaves ordenadas (:15,50); defaults seguros; secoes titulo/cadeia/tabela/gates/residuos; testes em tests/doctor.test.js:50-66."
+            },
+            {
+              "criterion": "R02",
+              "result": "PASS",
+              "detail": "Acceptance identico; sha256 de1d256b...4045 congelado; nenhum arquivo alheio tocado."
+            },
+            {
+              "criterion": "R03",
+              "result": "PASS",
+              "detail": "CommonJS valido, Node>=20, require resolvido, npm test code 0."
+            },
+            {
+              "criterion": "R04",
+              "result": "PASS",
+              "detail": "Sem segredos/eval/spawn/IO; cell() escapa '|' e quebras de linha (:25-27)."
+            },
+            {
+              "criterion": "R05",
+              "result": "PASS",
+              "detail": "APIs nativas existem; hash 9049febe...ad036 corroborado."
+            },
+            {
+              "criterion": "R06",
+              "result": "PASS",
+              "detail": "Spec/card/handoff/codigo concordam; heartbeat final explicado por moveCardRaw em ea.js."
+            },
+            {
+              "criterion": "R07",
+              "result": "PASS",
+              "detail": "Handoff:19-24 comando reproduzivel; testes executaveis."
+            },
+            {
+              "criterion": "R08",
+              "result": "PASS",
+              "detail": "Entrega restrita a lib/report.js; nenhum gate/cache alterado."
+            }
+          ],
+          "critical_issues": [],
+          "suggestions": [
+            "Handoff compara funcao com ela mesma; usar deep-copy para cobrir ordem de chaves.",
+            "stable() com JSON.stringify lanca em BigInt/ciclo — documentar limite."
+          ],
+          "artifact_sha256": "9049febe93402681742e7ba4cf4df1a01db8cef16c789c1472b12cc8c3ead036",
+          "created_at": 0
+        },
+        "human": null
+      }
+    }
+  },
+  {
+    "op": "patch",
+    "card": "card-doctor-tests",
+    "expected": 10,
+    "set": {
+      "verification": {
+        "deterministic": {
+          "ok": true,
+          "commands": [
+            "npm test"
+          ],
+          "artifact": "e7df84abf7fa044427263e753f84a59afcccc0061a6c7aa90bae540c3695642c",
+          "evidence_id": "ev_wave_card-doctor-tests"
+        },
+        "santa_a": {
+          "reviewer_id": "ea-reviewer-a",
+          "verdict": "PASS",
+          "checks": [
+            {
+              "criterion": "R01",
+              "result": "PASS",
+              "detail": "tests/doctor.test.js:8 usa node:test e cobre renderGoalReport (:26,:36) e health (:42); juiz 25 pass/0 fail/0 skip comprovado em card.json:24-30 e handoff.md:46-48."
+            },
+            {
+              "criterion": "R02",
+              "result": "PASS",
+              "detail": "Acceptance e boundaries identicos entre card-input.json:9-16 e card.json:9-16; escopo restrito a tests/doctor.test.js; nenhum arquivo alheio tocado."
+            },
+            {
+              "criterion": "R03",
+              "result": "PASS",
+              "detail": "Modulos existem: lib/report.js:58/108, lib/doctor.js:99/37/27; injecao honrada; goal validado; npm script em package.json:7."
+            },
+            {
+              "criterion": "R04",
+              "result": "PASS",
+              "detail": "Apenas builtins e comando controlado pelo teste; goal sanitizado em lib/doctor.js:17-23 antes de shell:true (:57); sem segredos."
+            },
+            {
+              "criterion": "R05",
+              "result": "PASS",
+              "detail": "Todas as APIs/arquivos/comandos citados existem; hash e7df84ab... coincide com card.json:29 e verify-plan.json:40."
+            },
+            {
+              "criterion": "R06",
+              "result": "PASS",
+              "detail": "Spec, card, handoff e 3 testes ativos concordam; skip removido; versoes antigas em verify-result.json e anteriores a rodada 2."
+            },
+            {
+              "criterion": "R07",
+              "result": "PASS",
+              "detail": "Handoff:36-42 comandos reproduziveis (node --test tests/doctor.test.js 3/3, npm test 25/25, card get)."
+            },
+            {
+              "criterion": "R08",
+              "result": "PASS",
+              "detail": "Entrega restrita aos testes dos modulos novos; tests/ea.test.js intacto com 22 assercoes (22+3=25); nenhum gate/cache alterado."
+            }
+          ],
+          "critical_issues": [],
+          "suggestions": [],
+          "artifact_sha256": "e7df84abf7fa044427263e753f84a59afcccc0061a6c7aa90bae540c3695642c",
+          "created_at": 1795976000000
+        },
+        "santa_b": {
+          "reviewer_id": "ea-reviewer-b",
+          "verdict": "PASS",
+          "checks": [
+            {
+              "criterion": "R01",
+              "result": "PASS",
+              "detail": "3 testes node:test sem skip/todo em tests/doctor.test.js:1-55; cobrem renderGoalReport e health; juiz 25/25/0 skip; 22 testes de ea.test.js intactos (22+3=25)."
+            },
+            {
+              "criterion": "R02",
+              "result": "PASS",
+              "detail": "Acceptance identico em card-input.json:9-15 e card.json:9-31; hash e7df84ab...5642c congelado; nenhum arquivo alheio tocado."
+            },
+            {
+              "criterion": "R03",
+              "result": "PASS",
+              "detail": "health via buildChecks/normalizeCommand (lib/doctor.js:27-41,99-114) honra commands; sem npm test recursivo; assercoes checks.length===1 e checks[0].name===cmd."
+            },
+            {
+              "criterion": "R04",
+              "result": "PASS",
+              "detail": "Apenas builtins e comando controlado pelo teste; goal sanitizado; sem segredos."
+            },
+            {
+              "criterion": "R05",
+              "result": "PASS",
+              "detail": "APIs/arquivos/comandos citados existem; verify-result.json:53-93 e obsoleto (round 1), juiz atual 25/25."
+            },
+            {
+              "criterion": "R06",
+              "result": "PASS",
+              "detail": "Handoff coerente com corrections da rodada 2, nota Windows, batch rev 7→8→9 e rev 10 explicada por patch de verificacao."
+            },
+            {
+              "criterion": "R07",
+              "result": "PASS",
+              "detail": "Handoff traz comandos reproduziveis e evidencias."
+            },
+            {
+              "criterion": "R08",
+              "result": "PASS",
+              "detail": "Escopo restrito a tests/doctor.test.js; nenhum gate/cache/validacao alterado."
+            }
+          ],
+          "critical_issues": [],
+          "suggestions": [
+            "Adicionar assercao de code===0 com comando sem espacos no path, se desejar cobertura de exit code.",
+            "Registrar node --test tests/doctor.test.js em verification.deterministic.commands para distinguir 24/1 de 25/0."
+          ],
+          "artifact_sha256": "e7df84abf7fa044427263e753f84a59afcccc0061a6c7aa90bae540c3695642c",
+          "created_at": 0
+        },
+        "human": null
+      }
+    }
+  },
+  {
+    "op": "patch",
+    "card": "card-doctor-schema",
+    "expected": 20,
+    "set": {
+      "verification": {
+        "deterministic": {
+          "ok": true,
+          "commands": [
+            "npm test"
+          ],
+          "artifact": "d6167bf0f4fe5e21077c72ea9a7f765cd81b221ca624596bb321aa7a6d29c3d0",
+          "evidence_id": "ev_wave_card-doctor-schema"
+        },
+        "santa_a": {
+          "reviewer_id": "ea-reviewer-a",
+          "verdict": "PASS",
+          "checks": [
+            {
+              "criterion": "R01",
+              "result": "PASS",
+              "detail": "Schema draft 2020-12 com ok/goal/checks/at e name/code/tail; acceptance atendida; juiz 25/25/0."
+            },
+            {
+              "criterion": "R02",
+              "result": "PASS",
+              "detail": "Acceptance/boundaries identicos; acceptance_sha256 de1d256b...4045 = board.json:2062; isolamento respeitado."
+            },
+            {
+              "criterion": "R03",
+              "result": "PASS",
+              "detail": "JSON valido; comando de validacao reproduzivel em handoff:23 com saida em :29-31; sem erro."
+            },
+            {
+              "criterion": "R04",
+              "result": "PASS",
+              "detail": "Contrato de dados estatico; sem segredos, shell ou interpolacao."
+            },
+            {
+              "criterion": "R05",
+              "result": "PASS",
+              "detail": "Citacoes conferidas: ea.js:178 reestampa heartbeat; ops.json:2=1795977593259; card.json:20=1795977795695; artifact d6167bf0... em card.json:29=verify-plan.json:32=patch-artifact:6."
+            },
+            {
+              "criterion": "R06",
+              "result": "PASS",
+              "detail": "handoff:18 distingue heartbeat do patch do final; nenhuma afirmacao de que 1795977593259 esteja em card.json; revisao 20 coerente."
+            },
+            {
+              "criterion": "R07",
+              "result": "PASS",
+              "detail": "Comandos explicitos em handoff:17,23,40 com saidas observadas."
+            },
+            {
+              "criterion": "R08",
+              "result": "PASS",
+              "detail": "Entrega exatamente o schema; nenhuma refatoracao fora de escopo; gates/cache/testes intactos."
+            }
+          ],
+          "critical_issues": [],
+          "suggestions": [
+            "Explicitar que jsonl:72 segue convencao de numero de sequencia (card_moved esta na linha 73)."
+          ],
+          "artifact_sha256": "d6167bf0f4fe5e21077c72ea9a7f765cd81b221ca624596bb321aa7a6d29c3d0",
+          "created_at": 0
+        },
+        "santa_b": {
+          "reviewer_id": "ea-reviewer-b",
+          "verdict": "PASS",
+          "checks": [
+            {
+              "criterion": "R01",
+              "result": "PASS",
+              "detail": "Schema draft 2020-12 com ok/goal/checks/at e name/code/tail; acceptance atendida."
+            },
+            {
+              "criterion": "R02",
+              "result": "PASS",
+              "detail": "Acceptance/boundaries identicos; acceptance_sha256 congelado; so schema/handoff/ops alterados."
+            },
+            {
+              "criterion": "R03",
+              "result": "PASS",
+              "detail": "Schema valido; code inteiro conferido em lib/doctor.js:59,67,72,107 e ea.js:573,575; minimum nao implementado disclosado."
+            },
+            {
+              "criterion": "R04",
+              "result": "PASS",
+              "detail": "Sem segredos ou interpolacao; additionalProperties:false."
+            },
+            {
+              "criterion": "R05",
+              "result": "PASS",
+              "detail": "handoff:18 distingue heartbeat do patch 1795977593259 do final 1795977795695 reestampado por ea.js:178; nenhuma citacao desatualizada."
+            },
+            {
+              "criterion": "R06",
+              "result": "PASS",
+              "detail": "Contradicao do heartbeat eliminada; unico hash d6167bf0 em card.json:29 e verify-plan.json:32."
+            },
+            {
+              "criterion": "R07",
+              "result": "PASS",
+              "detail": "Comandos explicitos e reproduziveis em handoff:17,23,34,40."
+            },
+            {
+              "criterion": "R08",
+              "result": "PASS",
+              "detail": "Escopo restrito ao schema; make-verify-plan.js:14 hasheia somente o codigo; gates/cache/testes intactos."
+            }
+          ],
+          "critical_issues": [],
+          "suggestions": [
+            "Nao bloqueante: handoff:37 diz '3 operacoes' mas enumera revisoes 16-20."
+          ],
+          "artifact_sha256": "d6167bf0f4fe5e21077c72ea9a7f765cd81b221ca624596bb321aa7a6d29c3d0",
+          "created_at": 0
+        },
+        "human": null
+      }
+    }
+  }
+]

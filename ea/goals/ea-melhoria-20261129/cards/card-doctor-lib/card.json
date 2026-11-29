@@ -1,0 +1,136 @@
+{
+  "id": "card-doctor-lib",
+  "goal_id": "ea-melhoria-20261129",
+  "title": "Modulo health reutilizavel",
+  "kind": "task",
+  "state": "merged",
+  "owner": "ea-builder",
+  "branch": "file-scope/lib-doctor",
+  "acceptance": [
+    "lib/doctor.js exporta health(goal, opts) que executa checagens em paralelo e devolve {ok, checks}",
+    "nenhum outro arquivo e modificado"
+  ],
+  "boundaries": [
+    "nao editar acceptance.json, board.json, ea.js ou arquivos dos outros cards",
+    "nao remover nem enfraquecer testes"
+  ],
+  "dependencies": [],
+  "merge_gate": "npm test verde + Santa A PASS + Santa B PASS + gate humano",
+  "handoff": "goals/ea-melhoria-20261129/cards/card-doctor-lib/handoff.md",
+  "heartbeat": 1795979380859,
+  "revision": 12,
+  "evidence_ids": [],
+  "verification": {
+    "deterministic": {
+      "ok": true,
+      "commands": [
+        "npm test"
+      ],
+      "artifact": "71c5e6b095f153dac7b6229389e6319eff6f5ef8c21a5c96eae9fdf0818c8727",
+      "evidence_id": "ev_wave_card-doctor-lib"
+    },
+    "santa_a": {
+      "reviewer_id": "ea-reviewer-a",
+      "verdict": "PASS",
+      "checks": [
+        {
+          "criterion": "R01",
+          "result": "PASS",
+          "detail": "health exportado em lib/doctor.js:99-115 com {ok,checks}; evidencia em handoff.md:13-27 e card.json:23-31."
+        },
+        {
+          "criterion": "R02",
+          "result": "PASS",
+          "detail": "Acceptance/boundaries identicos; nenhum outro arquivo tocado."
+        },
+        {
+          "criterion": "R03",
+          "result": "PASS",
+          "detail": "normalizeCommand/buildBuffers :27-51, runPool :76-88, spawn :57; teste doctor.test.js:42-55 passa."
+        },
+        {
+          "criterion": "R04",
+          "result": "PASS",
+          "detail": "validateGoal em :17-23 chamado em health:102 e buildChecks:42 antes do spawn shell:true; goal entre aspas em :48-49; sem segredos."
+        },
+        {
+          "criterion": "R05",
+          "result": "PASS",
+          "detail": "APIs/arquivos existem; export em :117; DEFAULT_CWD em :11; catalogo em :43-50."
+        },
+        {
+          "criterion": "R06",
+          "result": "PASS",
+          "detail": "Handoff sem token 'exit' e sem falha velha; 24/1 anterior explicitamente corrigido para 25/25/0."
+        },
+        {
+          "criterion": "R07",
+          "result": "PASS",
+          "detail": "Handoff:40-48 comandos reproduziveis e evidencias em :52-56."
+        },
+        {
+          "criterion": "R08",
+          "result": "PASS",
+          "detail": "Escopo restrito a lib/doctor.js conforme spec.md:12; ops.json so heartbeat/move."
+        }
+      ],
+      "critical_issues": [],
+      "suggestions": [],
+      "artifact_sha256": "71c5e6b095f153dac7b6229389e6319eff6f5ef8c21a5c96eae9fdf0818c8727",
+      "created_at": 0
+    },
+    "santa_b": {
+      "reviewer_id": "ea-reviewer-b",
+      "verdict": "PASS",
+      "checks": [
+        {
+          "criterion": "R01",
+          "result": "PASS",
+          "detail": "health exportado (doctor.js:99,117), runPool com Promise.all e cursor (:76-88), ok=checks.every(code===0) (:107); teste de health executa sem skip (doctor.test.js:42-55); juiz 25/25/0 skip."
+        },
+        {
+          "criterion": "R02",
+          "result": "PASS",
+          "detail": "Acceptance/boundaries identicos; acceptance.json sha256 de1d256b...4045 = board.json:2062; nenhum arquivo alheio tocado."
+        },
+        {
+          "criterion": "R03",
+          "result": "PASS",
+          "detail": "CommonJS Node>=20, spawn shell:true com cwd, captura stdout/stderr, guarda settled, code -1 em erro, jobs clamp, DEFAULT_CWD correto."
+        },
+        {
+          "criterion": "R04",
+          "result": "PASS",
+          "detail": "GOAL_RE /^[A-Za-z0-9._-]+$/ (:13) e validateGoal (:17-23) em buildChecks e health; goal quotado nos comandos; metacaracteres rejeitados; sem segredos."
+        },
+        {
+          "criterion": "R05",
+          "result": "PASS",
+          "detail": "Citacoes do handoff conferidas na fonte: export, contrato opts.commands, normalizeCommand, spawn, schema name/code/tail, hash 71c5e6b0..."
+        },
+        {
+          "criterion": "R06",
+          "result": "PASS",
+          "detail": "Handoff coerente com codigo e contrato; contrato code consistente em todo o goal."
+        },
+        {
+          "criterion": "R07",
+          "result": "PASS",
+          "detail": "Handoff traz comandos explicitos e reproduciveis."
+        },
+        {
+          "criterion": "R08",
+          "result": "PASS",
+          "detail": "Escopo restrito a lib/doctor.js; nenhuma alteracao de gates/cache/testes."
+        }
+      ],
+      "critical_issues": [],
+      "suggestions": [
+        "Manter rastreabilidade do heartbeat pre-batch."
+      ],
+      "artifact_sha256": "71c5e6b095f153dac7b6229389e6319eff6f5ef8c21a5c96eae9fdf0818c8727",
+      "created_at": 0
+    },
+    "human": null
+  }
+}

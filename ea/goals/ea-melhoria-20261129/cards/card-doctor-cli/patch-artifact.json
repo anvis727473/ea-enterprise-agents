@@ -1,0 +1,13 @@
+{
+  "verification": {
+    "deterministic": {
+      "ok": true,
+      "commands": ["npm test"],
+      "artifact": "1b7c003df17ca8bb613993924297fb7b5d7eabf3584a6845b1c07f5b3d97dd57",
+      "evidence_id": "ev_wave_card-doctor-cli"
+    },
+    "santa_a": null,
+    "santa_b": null,
+    "human": null
+  }
+}

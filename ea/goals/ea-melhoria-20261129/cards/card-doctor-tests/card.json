@@ -1,0 +1,137 @@
+{
+  "id": "card-doctor-tests",
+  "goal_id": "ea-melhoria-20261129",
+  "title": "Testes dos novos modulos",
+  "kind": "task",
+  "state": "merged",
+  "owner": "ea-builder",
+  "branch": "file-scope/tests-doctor",
+  "acceptance": [
+    "tests/doctor.test.js existe e usa node:test para cobrir health() e renderGoalReport()",
+    "npm test permanece verde"
+  ],
+  "boundaries": [
+    "nao editar acceptance.json, board.json, ea.js ou arquivos dos outros cards",
+    "nao remover nem enfraquecer testes existentes"
+  ],
+  "dependencies": [],
+  "merge_gate": "npm test verde + Santa A PASS + Santa B PASS + gate humano",
+  "handoff": "goals/ea-melhoria-20261129/cards/card-doctor-tests/handoff.md",
+  "heartbeat": 1795979380867,
+  "revision": 12,
+  "evidence_ids": [],
+  "verification": {
+    "deterministic": {
+      "ok": true,
+      "commands": [
+        "npm test"
+      ],
+      "artifact": "e7df84abf7fa044427263e753f84a59afcccc0061a6c7aa90bae540c3695642c",
+      "evidence_id": "ev_wave_card-doctor-tests"
+    },
+    "santa_a": {
+      "reviewer_id": "ea-reviewer-a",
+      "verdict": "PASS",
+      "checks": [
+        {
+          "criterion": "R01",
+          "result": "PASS",
+          "detail": "tests/doctor.test.js:8 usa node:test e cobre renderGoalReport (:26,:36) e health (:42); juiz 25 pass/0 fail/0 skip comprovado em card.json:24-30 e handoff.md:46-48."
+        },
+        {
+          "criterion": "R02",
+          "result": "PASS",
+          "detail": "Acceptance e boundaries identicos entre card-input.json:9-16 e card.json:9-16; escopo restrito a tests/doctor.test.js; nenhum arquivo alheio tocado."
+        },
+        {
+          "criterion": "R03",
+          "result": "PASS",
+          "detail": "Modulos existem: lib/report.js:58/108, lib/doctor.js:99/37/27; injecao honrada; goal validado; npm script em package.json:7."
+        },
+        {
+          "criterion": "R04",
+          "result": "PASS",
+          "detail": "Apenas builtins e comando controlado pelo teste; goal sanitizado em lib/doctor.js:17-23 antes de shell:true (:57); sem segredos."
+        },
+        {
+          "criterion": "R05",
+          "result": "PASS",
+          "detail": "Todas as APIs/arquivos/comandos citados existem; hash e7df84ab... coincide com card.json:29 e verify-plan.json:40."
+        },
+        {
+          "criterion": "R06",
+          "result": "PASS",
+          "detail": "Spec, card, handoff e 3 testes ativos concordam; skip removido; versoes antigas em verify-result.json e anteriores a rodada 2."
+        },
+        {
+          "criterion": "R07",
+          "result": "PASS",
+          "detail": "Handoff:36-42 comandos reproduziveis (node --test tests/doctor.test.js 3/3, npm test 25/25, card get)."
+        },
+        {
+          "criterion": "R08",
+          "result": "PASS",
+          "detail": "Entrega restrita aos testes dos modulos novos; tests/ea.test.js intacto com 22 assercoes (22+3=25); nenhum gate/cache alterado."
+        }
+      ],
+      "critical_issues": [],
+      "suggestions": [],
+      "artifact_sha256": "e7df84abf7fa044427263e753f84a59afcccc0061a6c7aa90bae540c3695642c",
+      "created_at": 1795976000000
+    },
+    "santa_b": {
+      "reviewer_id": "ea-reviewer-b",
+      "verdict": "PASS",
+      "checks": [
+        {
+          "criterion": "R01",
+          "result": "PASS",
+          "detail": "3 testes node:test sem skip/todo em tests/doctor.test.js:1-55; cobrem renderGoalReport e health; juiz 25/25/0 skip; 22 testes de ea.test.js intactos (22+3=25)."
+        },
+        {
+          "criterion": "R02",
+          "result": "PASS",
+          "detail": "Acceptance identico em card-input.json:9-15 e card.json:9-31; hash e7df84ab...5642c congelado; nenhum arquivo alheio tocado."
+        },
+        {
+          "criterion": "R03",
+          "result": "PASS",
+          "detail": "health via buildChecks/normalizeCommand (lib/doctor.js:27-41,99-114) honra commands; sem npm test recursivo; assercoes checks.length===1 e checks[0].name===cmd."
+        },
+        {
+          "criterion": "R04",
+          "result": "PASS",
+          "detail": "Apenas builtins e comando controlado pelo teste; goal sanitizado; sem segredos."
+        },
+        {
+          "criterion": "R05",
+          "result": "PASS",
+          "detail": "APIs/arquivos/comandos citados existem; verify-result.json:53-93 e obsoleto (round 1), juiz atual 25/25."
+        },
+        {
+          "criterion": "R06",
+          "result": "PASS",
+          "detail": "Handoff coerente com corrections da rodada 2, nota Windows, batch rev 7→8→9 e rev 10 explicada por patch de verificacao."
+        },
+        {
+          "criterion": "R07",
+          "result": "PASS",
+          "detail": "Handoff traz comandos reproduziveis e evidencias."
+        },
+        {
+          "criterion": "R08",
+          "result": "PASS",
+          "detail": "Escopo restrito a tests/doctor.test.js; nenhum gate/cache/validacao alterado."
+        }
+      ],
+      "critical_issues": [],
+      "suggestions": [
+        "Adicionar assercao de code===0 com comando sem espacos no path, se desejar cobertura de exit code.",
+        "Registrar node --test tests/doctor.test.js em verification.deterministic.commands para distinguir 24/1 de 25/0."
+      ],
+      "artifact_sha256": "e7df84abf7fa044427263e753f84a59afcccc0061a6c7aa90bae540c3695642c",
+      "created_at": 0
+    },
+    "human": null
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "card-smoke-001",
+  "goal_id": "exemplo-piloto",
+  "title": "Validar o ea-board ponta a ponta",
+  "kind": "task",
+  "state": "review",
+  "owner": "ea-builder",
+  "branch": "ea/exemplo-piloto/card-smoke-001",
+  "worktree": ".worktrees/exemplo-piloto-card-smoke-001",
+  "acceptance": [
+    "npm test termina com exit code 0 e 14 testes passando"
+  ],
+  "boundaries": [
+    "nao alterar acceptance.json",
+    "nao remover nem enfraquecer testes existentes"
+  ],
+  "dependencies": [],
+  "evidence_ids": [],
+  "merge_gate": "CI verde + Santa A PASS + Santa B PASS + gate humano",
+  "verification": {
+    "deterministic": {
+      "ok": true,
+      "commands": [
+        "npm test"
+      ],
+      "result": "14 testes, 14 pass, 0 fail",
+      "evidence_id": "ev_smoke_npm_test"
+    },
+    "santa_a": null,
+    "santa_b": null,
+    "human": null
+  },
+  "handoff": "goals/exemplo-piloto/cards/card-smoke-001/handoff.md",
+  "heartbeat": 1795913409120,
+  "blocked_by": null,
+  "revision": 4
+}

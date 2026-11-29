@@ -1,0 +1,42 @@
+[
+  {
+    "card": "card-doctor-cli",
+    "expected": 15,
+    "commands": [
+      "npm test"
+    ],
+    "artifact": "1b7c003df17ca8bb613993924297fb7b5d7eabf3584a6845b1c07f5b3d97dd57"
+  },
+  {
+    "card": "card-doctor-lib",
+    "expected": 10,
+    "commands": [
+      "npm test"
+    ],
+    "artifact": "b3298d72c6623b6d44b171c9c069479366b78f5a4cb5d570367b751580e298dc"
+  },
+  {
+    "card": "card-report-lib",
+    "expected": 7,
+    "commands": [
+      "npm test"
+    ],
+    "artifact": "bdb99acb0fdd3c91718031f074de502f395eb6bb191fd4c95c5cd816479de877"
+  },
+  {
+    "card": "card-doctor-schema",
+    "expected": 15,
+    "commands": [
+      "npm test"
+    ],
+    "artifact": "d6167bf0f4fe5e21077c72ea9a7f765cd81b221ca624596bb321aa7a6d29c3d0"
+  },
+  {
+    "card": "card-doctor-tests",
+    "expected": 10,
+    "commands": [
+      "npm test"
+    ],
+    "artifact": "071026fbe446c06d955b5524b48a78657129e3a59ad0ea1a1d1debdd979373cd"
+  }
+]

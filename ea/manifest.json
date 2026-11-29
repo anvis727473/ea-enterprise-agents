@@ -1,0 +1,44 @@
+{
+  "goal_id": "ea-melhoria-20261129",
+  "created_at": 1796000000000,
+  "roster": [
+    { "id": "ea-orchestrator", "mode": "primary", "mandatory": true, "reason": "integrador unico e control pane" },
+    { "id": "ea-planejador", "mode": "subagent", "mandatory": true, "reason": "spec, criterios decidiveis e cards" },
+    { "id": "ea-builder", "mode": "subagent", "mandatory": true, "reason": "implementacao em branch isolado" },
+    { "id": "ea-qa", "mode": "subagent", "mandatory": true, "reason": "juiz determinístico" },
+    { "id": "ea-reviewer-a", "mode": "subagent", "mandatory": true, "reason": "revisao adversarial A" },
+    { "id": "ea-reviewer-b", "mode": "subagent", "mandatory": true, "reason": "revisao adversarial B" },
+    { "id": "ea-arquiteto", "mode": "subagent", "mandatory": false, "reason": "custom: coerencia estrutural do proprio EA" },
+    { "id": "ea-auditor-gates", "mode": "subagent", "mandatory": false, "reason": "custom: integridade dos gates e anti-Goodhart" },
+    { "id": "ea-seguranca", "mode": "subagent", "mandatory": false, "reason": "permissoes, injection e segredos" },
+    { "id": "ea-performance", "mode": "subagent", "mandatory": false, "reason": "paralelismo e latencia" },
+    { "id": "ea-dados", "mode": "subagent", "mandatory": false, "reason": "CAS, schema e cadeia de hashes" },
+    { "id": "ea-devops", "mode": "subagent", "mandatory": false, "reason": "CI dos testes e reproducibilidade" },
+    { "id": "ea-conteudo", "mode": "subagent", "mandatory": false, "reason": "README e docs do sistema" },
+    { "id": "ea-pesquisador", "mode": "subagent", "mandatory": false, "reason": "validar fatos do OpenCode V2" },
+    { "id": "ea-compliance", "mode": "subagent", "mandatory": false, "reason": "gate humano, auditoria e responsabilidade" }
+  ],
+  "limits": {
+    "max_agents": 15,
+    "max_parallel_cards": 15,
+    "max_fix_rounds": 3
+  },
+  "execution": {
+    "profile": "fanout",
+    "max_parallel_subagents": 15,
+    "wave_size": 15,
+    "parallel_cards": 15,
+    "parallel_checks": 8,
+    "parallel_santa": true,
+    "bus_batch": true,
+    "check_cache": true
+  },
+  "decisions": {
+    "alias_comando": "nao_criado",
+    "gate_humano": "merge_e_publish",
+    "memoria": "shared_memory_read_only_com_falha_registrada + ea_board_jsonl",
+    "santa": "integral_em_todo_card",
+    "modelo_revisores": "herda_da_sessao",
+    "piloto": "goal isolado em .opencode/ea"
+  }
+}

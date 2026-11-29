@@ -1,0 +1,140 @@
+{
+  "id": "card-doctor-schema",
+  "goal_id": "ea-melhoria-20261129",
+  "title": "Schema do resultado do doctor",
+  "kind": "task",
+  "state": "merged",
+  "owner": "ea-builder",
+  "branch": "file-scope/schema-doctor",
+  "acceptance": [
+    "schemas/doctor.schema.json e valido como JSON Schema draft 2020-12 com ok, goal, checks[] e at",
+    "nenhum outro arquivo e modificado"
+  ],
+  "boundaries": [
+    "nao editar acceptance.json, board.json, ea.js ou arquivos dos outros cards",
+    "nao remover nem enfraquecer testes"
+  ],
+  "dependencies": [],
+  "merge_gate": "npm test verde + Santa A PASS + Santa B PASS + gate humano",
+  "handoff": "goals/ea-melhoria-20261129/cards/card-doctor-schema/handoff.md",
+  "heartbeat": 1795979380879,
+  "revision": 22,
+  "evidence_ids": [],
+  "verification": {
+    "deterministic": {
+      "ok": true,
+      "commands": [
+        "npm test"
+      ],
+      "artifact": "d6167bf0f4fe5e21077c72ea9a7f765cd81b221ca624596bb321aa7a6d29c3d0",
+      "evidence_id": "ev_wave_card-doctor-schema"
+    },
+    "santa_a": {
+      "reviewer_id": "ea-reviewer-a",
+      "verdict": "PASS",
+      "checks": [
+        {
+          "criterion": "R01",
+          "result": "PASS",
+          "detail": "Schema draft 2020-12 com ok/goal/checks/at e name/code/tail; acceptance atendida; juiz 25/25/0."
+        },
+        {
+          "criterion": "R02",
+          "result": "PASS",
+          "detail": "Acceptance/boundaries identicos; acceptance_sha256 de1d256b...4045 = board.json:2062; isolamento respeitado."
+        },
+        {
+          "criterion": "R03",
+          "result": "PASS",
+          "detail": "JSON valido; comando de validacao reproduzivel em handoff:23 com saida em :29-31; sem erro."
+        },
+        {
+          "criterion": "R04",
+          "result": "PASS",
+          "detail": "Contrato de dados estatico; sem segredos, shell ou interpolacao."
+        },
+        {
+          "criterion": "R05",
+          "result": "PASS",
+          "detail": "Citacoes conferidas: ea.js:178 reestampa heartbeat; ops.json:2=1795977593259; card.json:20=1795977795695; artifact d6167bf0... em card.json:29=verify-plan.json:32=patch-artifact:6."
+        },
+        {
+          "criterion": "R06",
+          "result": "PASS",
+          "detail": "handoff:18 distingue heartbeat do patch do final; nenhuma afirmacao de que 1795977593259 esteja em card.json; revisao 20 coerente."
+        },
+        {
+          "criterion": "R07",
+          "result": "PASS",
+          "detail": "Comandos explicitos em handoff:17,23,40 com saidas observadas."
+        },
+        {
+          "criterion": "R08",
+          "result": "PASS",
+          "detail": "Entrega exatamente o schema; nenhuma refatoracao fora de escopo; gates/cache/testes intactos."
+        }
+      ],
+      "critical_issues": [],
+      "suggestions": [
+        "Explicitar que jsonl:72 segue convencao de numero de sequencia (card_moved esta na linha 73)."
+      ],
+      "artifact_sha256": "d6167bf0f4fe5e21077c72ea9a7f765cd81b221ca624596bb321aa7a6d29c3d0",
+      "created_at": 0
+    },
+    "santa_b": {
+      "reviewer_id": "ea-reviewer-b",
+      "verdict": "PASS",
+      "checks": [
+        {
+          "criterion": "R01",
+          "result": "PASS",
+          "detail": "Schema draft 2020-12 com ok/goal/checks/at e name/code/tail; acceptance atendida."
+        },
+        {
+          "criterion": "R02",
+          "result": "PASS",
+          "detail": "Acceptance/boundaries identicos; acceptance_sha256 congelado; so schema/handoff/ops alterados."
+        },
+        {
+          "criterion": "R03",
+          "result": "PASS",
+          "detail": "Schema valido; code inteiro conferido em lib/doctor.js:59,67,72,107 e ea.js:573,575; minimum nao implementado disclosado."
+        },
+        {
+          "criterion": "R04",
+          "result": "PASS",
+          "detail": "Sem segredos ou interpolacao; additionalProperties:false."
+        },
+        {
+          "criterion": "R05",
+          "result": "PASS",
+          "detail": "handoff:18 distingue heartbeat do patch 1795977593259 do final 1795977795695 reestampado por ea.js:178; nenhuma citacao desatualizada."
+        },
+        {
+          "criterion": "R06",
+          "result": "PASS",
+          "detail": "Contradicao do heartbeat eliminada; unico hash d6167bf0 em card.json:29 e verify-plan.json:32."
+        },
+        {
+          "criterion": "R07",
+          "result": "PASS",
+          "detail": "Comandos explicitos e reproduziveis em handoff:17,23,34,40."
+        },
+        {
+          "criterion": "R08",
+          "result": "PASS",
+          "detail": "Escopo restrito ao schema; make-verify-plan.js:14 hasheia somente o codigo; gates/cache/testes intactos."
+        }
+      ],
+      "critical_issues": [],
+      "suggestions": [
+        "Nao bloqueante: handoff:37 diz '3 operacoes' mas enumera revisoes 16-20."
+      ],
+      "artifact_sha256": "d6167bf0f4fe5e21077c72ea9a7f765cd81b221ca624596bb321aa7a6d29c3d0",
+      "created_at": 0
+    },
+    "human": null
+  },
+  "blocked_by": null,
+  "reason": null
+}

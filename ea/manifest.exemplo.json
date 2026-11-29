@@ -1,0 +1,35 @@
+{
+  "goal_id": "exemplo-piloto",
+  "created_at": 1795910935522,
+  "roster": [
+    { "id": "ea-orchestrator", "mode": "primary", "mandatory": true, "reason": "integrador e control pane" },
+    { "id": "ea-planejador", "mode": "subagent", "mandatory": true, "reason": "spec + critérios decidíveis + cards" },
+    { "id": "ea-builder", "mode": "subagent", "mandatory": true, "reason": "implementação no branch do card" },
+    { "id": "ea-qa", "mode": "subagent", "mandatory": true, "reason": "juiz determinístico" },
+    { "id": "ea-reviewer-a", "mode": "subagent", "mandatory": true, "reason": "revisão adversarial independente A" },
+    { "id": "ea-reviewer-b", "mode": "subagent", "mandatory": true, "reason": "revisão adversarial independente B" }
+  ],
+  "limits": {
+    "max_agents": 15,
+    "max_parallel_cards": 15,
+    "max_fix_rounds": 3
+  },
+  "execution": {
+    "profile": "fanout",
+    "max_parallel_subagents": 15,
+    "wave_size": 15,
+    "parallel_cards": 15,
+    "parallel_checks": 8,
+    "parallel_santa": true,
+    "bus_batch": true,
+    "check_cache": true
+  },
+  "decisions": {
+    "alias_comando": "nao_criado",
+    "gate_humano": "merge_e_publish",
+    "memoria": "shared_memory_read_only + ea_board_jsonl",
+    "santa": "integral_em_todo_card",
+    "modelo_revisores": "herda_da_sessao",
+    "piloto": "isolado_em_opencode_ea"
+  }
+}
